@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>El portal de los sueños</title>
+
+    <!-- Tipografías -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 20px 60px;
+            min-height: 100vh;
+            background-color: #3B3866;
+            font-family: 'Cormorant Garamond', serif;
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        /* Estrellas */
+
+        #estrellas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Contenido principal */
+
+        .contenido {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Botones superiores */
+
+        .botones {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .boton-videojuego,
+        .boton-galeria {
+            display: inline-block;
+            background-color: #A39CC7;
+            color: white;
+            text-decoration: none;
+            border: none;
+
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+            letter-spacing: 1px;
+
+            padding: 10px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        .boton-videojuego:hover,
+        .boton-galeria:hover {
+            background-color: #B9B1D8;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(190, 180, 230, 0.3);
+        }
+
+        /* Título */
+
+        h1 {
+            font-family: 'Cinzel Decorative', serif;
+            color: #FFFFFF;
+            font-size: 38px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-top: 10px;
+            margin-bottom: 40px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+
+        /* Juego */
+
+        .juego {
+            width: 90%;
+            max-width: 900px;
+            height: 600px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        /* Historia principal */
+
+        .historia {
+            max-width: 850px;
+            margin: 35px auto 20px;
+            padding: 0 15px;
+
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 19px;
+            line-height: 1.7;
+            letter-spacing: 0.4px;
+
+            color: rgba(255, 255, 255, 0.72);
+            font-weight: 400;
+            text-align: center;
+        }
+
+        /* GALERÍA */
+
+        .galeria {
+            display: none;
+            max-width: 1100px;
+            margin: 65px auto 20px;
+            padding: 20px;
+            animation: aparecer 0.6s ease;
+        }
+
+        .galeria.activa {
+            display: block;
+        }
+
+        .titulo-galeria {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 30px;
+            font-weight: 400;
+            color: white;
+            letter-spacing: 2px;
+            margin-bottom: 35px;
+        }
+
+        /* Cuadrícula de imágenes */
+
+        .imagenes-galeria {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            align-items: center;
+        }
+
+        .imagenes-galeria img {
+            width: 100%;
+            height: 260px;
+            object-fit: contain;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .imagenes-galeria img:hover {
+            transform: scale(1.04);
+        }
+
+        /* Texto debajo de las imágenes */
+
+        .texto-galeria {
+            max-width: 900px;
+            margin: 45px auto 20px;
+
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 2;
+            letter-spacing: 0.5px;
+
+            color: rgba(255, 255, 255, 0.78);
+            text-align: center;
+        }
+
+        /* Animación */
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Adaptación a celulares */
+
+        @media (max-width: 700px) {
+
+            h1 {
+                font-size: 27px;
+                letter-spacing: 1px;
+            }
+
+            .botones {
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .boton-videojuego,
+            .boton-galeria {
+                font-size: 17px;
+                padding: 9px 20px;
+            }
+
+            .juego {
+                width: 100%;
+                height: 500px;
+            }
+
+            .historia {
+                font-size: 17px;
+                text-align: left;
+            }
+
+            .imagenes-galeria {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .imagenes-galeria img {
+                height: 180px;
+            }
+
+            .titulo-galeria {
+                font-size: 24px;
+            }
+
+            .texto-galeria {
+                font-size: 13px;
+                line-height: 1.9;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <canvas id="estrellas"></canvas>
+
+    <div class="contenido">
+
+        <!-- BOTONES -->
+
+        <div class="botones">
+
+            <a
+                class="boton-videojuego"
+                href="https://editor.p5js.org/ailin8507/sketches/Z9rejmyuB"
+                target="_blank">
+                Videojuego
+            </a>
+
+            <button
+                class="boton-galeria"
+                onclick="mostrarGaleria()">
+                Galería
+            </button>
+
+        </div>
+
+        <!-- TÍTULO -->
+
+        <h1>El portal de los sueños</h1>
+
+        <!-- JUEGO -->
+
+        <iframe
+            class="juego"
+            src="https://editor.p5js.org/ailin8507/full/Z9rejmyuB"
+            allowfullscreen>
+        </iframe>
+
+        <!-- HISTORIA -->
+
+        <div class="historia">
+
+            Una tarde, Milo, un pequeño gato doméstico, sigue una misteriosa luz y termina atravesando un portal que lo transporta a un mundo de fantasía completamente desconocido. Lejos de su familia y sin saber cómo regresar, Milo deberá recorrer bosques encantados, ruinas antiguas y lugares llenos de criaturas mágicas para encontrar el camino de vuelta a casa. Durante su viaje conoce a Luna, una misteriosa gata que vive en ese extraño mundo y que decide ayudarlo a regresar. Juntos emprenderán una aventura llena de decisiones, peligros y momentos inesperados. Las elecciones de Milo determinarán cómo se desarrolla su relación con Luna y qué descubrirán durante el viaje.
+
+        </div>
+
+        <!-- GALERÍA DE IMÁGENES -->
+
+        <section class="galeria" id="galeria">
+
+            <h2 class="titulo-galeria">
+                Galería
+            </h2>
+
+            <div class="imagenes-galeria">
+
+                <img src="tarea/imagen1.png" alt="Imagen 1">
+                <img src="tarea/imagen3.png" alt="Imagen 3">
+                <img src="tarea/imagen7.png" alt="Imagen 7">
+                <img src="tarea/imagen8.png" alt="Imagen 8">
+                <img src="tarea/imagen11.png" alt="Imagen 11">
+                <img src="tarea/imagen12.png" alt="Imagen 12">
+                <img src="tarea/imagen13.png" alt="Imagen 13">
+                <img src="tarea/imagen15.png" alt="Imagen 15">
+
+            </div>
+
+            <!-- DESCRIPCIÓN DE LA PROPUESTA -->
+
+            <div class="texto-galeria">
+
+                La propuesta consiste en crear un cuento infantil interactivo protagonizado por dos gatos, presentado con un formato similar al de una novela visual. A diferencia de un cuento tradicional, el lector podrá tomar diferentes decisiones a lo largo de la historia, eligiendo entre distintas opciones que permitirán explorar diferentes caminos y situaciones. El trabajo combinará narración, diálogos, ilustraciones y opciones interactivas, buscando crear una experiencia en la que el lector pueda sentirse parte de la aventura y descubrir cómo sus elecciones afectan el desarrollo de la historia.
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ESTRELLAS -->
+
+    <script>
+
+        const canvas = document.getElementById("estrellas");
+        const ctx = canvas.getContext("2d");
+
+        let estrellas = [];
+
+        function ajustarPantalla() {
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            estrellas = [];
+
+            for (let i = 0; i < 120; i++) {
+
+                estrellas.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radio: Math.random() * 1.5 + 0.5,
+                    opacidad: Math.random(),
+                    velocidad: Math.random() * 0.015 + 0.005,
+                    direccion: Math.random() < 0.5 ? 1 : -1
+                });
+
+            }
+        }
+
+        function dibujarEstrellas() {
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            estrellas.forEach(estrella => {
+
+                estrella.opacidad += estrella.velocidad * estrella.direccion;
+
+                if (estrella.opacidad >= 1) {
+                    estrella.opacidad = 1;
+                    estrella.direccion = -1;
+                }
+
+                if (estrella.opacidad <= 0.1) {
+                    estrella.opacidad = 0.1;
+                    estrella.direccion = 1;
+                }
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    estrella.x,
+                    estrella.y,
+                    estrella.radio,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle = `rgba(255,255,255,${estrella.opacidad})`;
+                ctx.fill();
+
+            });
+
+            requestAnimationFrame(dibujarEstrellas);
+        }
+
+        // Mostrar u ocultar galería
+
+        function mostrarGaleria() {
+
+            const galeria = document.getElementById("galeria");
+
+            galeria.classList.toggle("activa");
+
+            if (galeria.classList.contains("activa")) {
+                setTimeout(() => {
+                    galeria.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }, 100);
+            }
+
+        }
+
+        window.addEventListener("resize", ajustarPantalla);
+
+        ajustarPantalla();
+        dibujarEstrellas();
+
+    </script>
+
+</body>
+</html>
